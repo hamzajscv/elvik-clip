@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink text-white font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(212, 175, 55, 0.28);
+    color: #fff;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    opacity: 0.45;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-7 lg:px-10;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-line bg-panel/80 backdrop-blur-sm;
+  }
+
+  .label {
+    @apply mb-2 block text-[11px] font-semibold uppercase tracking-[0.16em] text-muted;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-[#0e0e0d] px-3.5 py-2.5 text-sm text-white
+      placeholder:text-[#5d5d58] transition-colors hover:border-[#3a382f]
+      focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/40;
+  }
+
+  .field-error {
+    @apply border-red-500/70 focus:border-red-500 focus:ring-red-500/30;
+  }
+
+  .gold-rule {
+    @apply h-px w-full bg-gold-fade opacity-70;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-gold;
+  }
+
+  .display-title {
+    @apply font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-6xl;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-semibold tracking-[-0.03em] sm:text-4xl;
+  }
+
+  .muted-copy {
+    @apply text-sm leading-relaxed text-muted sm:text-base;
+  }
+
+  .link-gold {
+    @apply text-gold underline decoration-gold/40 underline-offset-4 transition hover:decoration-gold;
+  }
+}
+
+/* Distinctive page atmosphere: faint grid + corner glow, never over content. */
+.atmosphere {
+  position: relative;
+  isolation: isolate;
+}
+.atmosphere::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(to right, rgba(212, 175, 55, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 10%, transparent 80%);
+}
+.atmosphere::after {
+  content: '';
+  position: absolute;
+  top: -220px;
+  left: 50%;
+  z-index: -1;
+  width: min(900px, 100vw);
+  height: 480px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.09), transparent 68%);
+}
+
+.skeleton-shine {
+  background: linear-gradient(90deg, #191917 25%, #23221d 50%, #191917 75%);
+  background-size: 200% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
